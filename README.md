@@ -21,12 +21,22 @@ rsync -a --delete --exclude '.venv' --exclude '__pycache__' ../slides/ ./deck/
 
 ## 部署到 AI Builders Space
 
-1. 将本目录推送到 **公开** GitHub 仓库。
-2. 设置环境变量 `AI_BUILDER_TOKEN`（与 Space 平台一致）。
-3. 执行：
+本仓库已对接平台，当前线上地址：
+
+**https://sisi-internal-training-deck.ai-builders.space/**
+
+源码仓库：**https://github.com/sunyuzheng/sisi-internal-training-deck**
+
+更新幻灯片后：
+
+1. 在仓库根目录执行 `./sync_from_slides.sh`（或手动 rsync，见上文）。
+2. `git add deck && git commit -m "..." && git push`
+3. 再次触发部署（需已配置 `AI_BUILDER_TOKEN`）：
 
 ```bash
+export AI_BUILDER_TOKEN='你的平台 API Key'
+export DEPLOY_REPO_URL='https://github.com/sunyuzheng/sisi-internal-training-deck'
 ./deploy_ai_builders.sh
 ```
 
-或手动 `POST https://space.ai-builders.com/backend/v1/deployments`（见脚本内 JSON）。
+推送 GitHub **不会**自动重新部署，必须再调一次部署 API。
