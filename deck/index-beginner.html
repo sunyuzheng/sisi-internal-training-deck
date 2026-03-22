@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>从「会用 AI」到用 AI 创造价值（新手友好版）</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/dist/theme/white.css" id="theme">
+  <link rel="stylesheet" href="css/custom.css">
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+      <section id="title" data-background-color="#111827"></section>
+      <section id="begForNewcomers"></section>
+      <section id="begCursorPlain"></section>
+      <section id="begMiniGlossary"></section>
+      <section id="motorBeg"></section>
+      <section id="chatLimitBeg"></section>
+      <section id="resultDeterminismBeg"></section>
+      <section id="demo1Intro" data-background-color="#111827"></section>
+      <section id="demo1ProblemBeg"></section>
+      <section id="demo1CompareBeg"></section>
+      <section id="demo1Punchline" data-background-color="#111827"></section>
+      <section id="demo2Intro" data-background-color="#111827"></section>
+      <section id="demo2Delivery"></section>
+      <section id="demo2ImportantVsNecessary"></section>
+      <section id="demo2Attribution"></section>
+      <section id="demo2Evidence"></section>
+      <section id="demo2Punchline" data-background-color="#111827"></section>
+      <section id="patternBeg"></section>
+      <section id="yourNeedsBeg"></section>
+      <section id="levelsBeg"></section>
+      <section id="metaIntro" data-background-color="#111827"></section>
+      <section id="metaProcessBeg"></section>
+      <section id="metaPrinciplesBeg"></section>
+      <section id="metaPunchlineBeg" data-background-color="#111827"></section>
+      <section id="closing" data-background-color="#111827"></section>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/dist/reveal.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/plugin/notes/notes.js"></script>
+
+  <script type="module">
+    import { loadSlideModule, renderSlide, initializeSlide, cleanupSlide, preloadAllSlides } from './js/slideModule.js';
+
+    const slideIds = [
+      'title',
+      'begForNewcomers', 'begCursorPlain', 'begMiniGlossary',
+      'motorBeg', 'chatLimitBeg', 'resultDeterminismBeg',
+      'demo1Intro', 'demo1ProblemBeg', 'demo1CompareBeg', 'demo1Punchline',
+      'demo2Intro', 'demo2Delivery', 'demo2ImportantVsNecessary',
+      'demo2Attribution', 'demo2Evidence', 'demo2Punchline',
+      'patternBeg', 'yourNeedsBeg', 'levelsBeg',
+      'metaIntro', 'metaProcessBeg', 'metaPrinciplesBeg', 'metaPunchlineBeg', 'closing'
+    ];
+
+    let currentSlideId = null;
+
+    Reveal.initialize({
+      hash: true,
+      center: true,
+      history: true,
+      width: 1280,
+      height: 720,
+      margin: 0.04,
+      minScale: 0.2,
+      maxScale: 2.0,
+      plugins: [ RevealNotes ]
+    });
+
+    preloadAllSlides(slideIds).then(() => {
+      slideIds.forEach(id => {
+        const container = document.getElementById(id);
+        if (container) renderSlide(id, container);
+      });
+      const idx = Reveal.getIndices().h;
+      if (idx >= 0 && idx < slideIds.length) {
+        currentSlideId = slideIds[idx];
+        initializeSlide(currentSlideId);
+      }
+    });
+
+    Reveal.addEventListener('slidechanged', function(event) {
+      const idx = Reveal.getIndices().h;
+      if (idx >= 0 && idx < slideIds.length) {
+        const newId = slideIds[idx];
+        if (currentSlideId && currentSlideId !== newId) cleanupSlide(currentSlideId);
+        currentSlideId = newId;
+        initializeSlide(currentSlideId);
+      }
+    });
+  </script>
+</body>
+</html>

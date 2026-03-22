@@ -11,6 +11,9 @@ PORT=8000 .venv/bin/uvicorn app:app --host 127.0.0.1 --port 8000
 
 浏览器打开 http://127.0.0.1:8000/
 
+**新手友好版**（多导读与白话页）：http://127.0.0.1:8000/index-beginner.html  
+线上同理：`/index-beginner.html`
+
 ## 更新幻灯片内容
 
 在项目根目录执行（同步 `slides/` 到 `deck/`，排除 `.venv`）：
@@ -23,7 +26,8 @@ rsync -a --delete --exclude '.venv' --exclude '__pycache__' ../slides/ ./deck/
 
 本仓库已对接平台，当前线上地址：
 
-**https://sisi-internal-training-deck.ai-builders.space/**
+**https://sisi-internal-training-deck.ai-builders.space/**  
+新手版：**https://sisi-internal-training-deck.ai-builders.space/index-beginner.html**
 
 源码仓库：**https://github.com/sunyuzheng/sisi-internal-training-deck**
 
